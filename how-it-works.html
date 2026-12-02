@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="carbon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How it works — Skybirds</title>
+<meta name="description" content="Fly, flag, hand over a work order, re-fly to close: the weekly loop on one corridor, and the four things it genuinely cannot do yet.">
+<meta property="og:title" content="How it works — Skybirds">
+<meta property="og:description" content="Fly, flag, hand over a work order, re-fly to close: the weekly loop on one corridor, and the four things it genuinely cannot do yet.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://skybirds.tech/how-it-works">
+<meta property="og:image" content="https://skybirds.tech/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aerial view of the James River and downtown Richmond.">
+<meta property="og:site_name" content="Skybirds">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://skybirds.tech/assets/og.jpg">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://skybirds.tech/how-it-works">
+<link rel="preload" href="assets/fonts/IBMPlexSans-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/themes.css">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script src="assets/theme.js"></script>
+<script src="assets/motion.js" defer></script>
+<script src="assets/cursor.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="mark"><svg class="mark__gull" viewBox="3 2.6 56.6 24.6" aria-hidden="true" focusable="false"><path d="M59.4 14.8C57.6 13.2 55.2 12.4 53 12.6C50 10.8 46 11 43 13L40 16C36.2 9.6 29.6 4.4 11.5 2.6C19.8 10.6 24 17 26 22C20 22.4 13 21.6 6.6 20.9C4.4 21 3 22.4 3 24.6C3 26 4.4 26.9 6.2 27C13 27.6 21.5 26.5 27.8 23.8C34.2 22 41 19.8 45.2 17.3C47.6 16.1 50.4 15.6 52.4 16.7Z" fill="currentColor"/></svg></span>Skybirds</a>
+    <nav aria-label="Primary">
+      <a href="how-it-works.html" aria-current="page">How it works</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="pilot.html">Pilot results</a>
+      <a href="about.html">About</a>
+      <a class="btn sm" href="index.html#contact">Book a call</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="tight">
+  <div class="wrap">
+    <p class="eyebrow">/ How it works</p>
+    <h1>What happens between the flight and the work order.</h1>
+    <p class="lead mt-4">One corridor, one flight a week, and a paper trail that starts at the camera and ends with a cleared kerb.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="grid-2">
+      <div>
+        <p class="eyebrow">Step 1</p>
+        <h2>Fly the same line</h2>
+        <p class="mt-4">A fixed route, a fixed altitude, the same time of week. That is what makes
+        two flights comparable: last week's pile and this week's pile are photographed from the same angle,
+        so "still there" is a picture, not an opinion.</p>
+        <p>The aircraft runs at 120–150 ft, offset over the parking lane. The camera looks obliquely down at
+        the sidewalk, which means it does not pass directly over pedestrians and does not look into windows
+        at eye level.</p>
+      </div>
+      <div class="card card--note">
+        <h3>What flies</h3>
+        <p class="small mt-3">A sub-250 g class quadcopter under FAA Part 107 rules, which
+        is the cheap end of legal commercial flight. Larger aircraft only become necessary if a buyer's
+        funding carries a federal restriction on the manufacturer — that decision is made before any
+        purchase, not after.</p>
+        <p class="small">Weather is a real limit: sustained wind, rain and low cloud cancel a flight, and a
+        cancelled flight is re-scheduled in the same week, not skipped.</p>
+        <p class="small"><strong>Airspace.</strong> Richmond International sits in Class Charlie airspace, so a
+        corridor near the airport is not flyable on a whim. Those flights go through LAANC, which returns an
+        authorization in near-real time below the published grid altitude and needs about 72 hours for a
+        request above it. A corridor that needs authorization carries that lead time in the schedule, and it
+        is the first thing checked when a route is chosen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Step 2</p>
+    <h2>Flag, then have a person look</h2>
+    <p class="lead mt-4">A detection model proposes. A human disposes. That order is not
+    negotiable, because a work order that sends a crew to a leaf pile costs the buyer's trust faster than a
+    missed pile ever will.</p>
+    <div class="loop">
+      <div class="step">
+        <span class="n">a</span>
+        <h3>Detect</h3>
+        <p>The model scans the flight and outputs candidate boxes with a confidence score for each.</p>
+      </div>
+      <div class="step">
+        <span class="n">b</span>
+        <h3>Review</h3>
+        <p>Every flagged frame is checked by a person before it becomes a line on the work order. False
+        positives get dropped here, not on the street.</p>
+      </div>
+      <div class="step">
+        <span class="n">c</span>
+        <h3>Package</h3>
+        <p>Each surviving item is bundled with its address, coordinates, timestamp, photo crop and an
+        estimated volume in cubic yards.</p>
+      </div>
+    </div>
+    <figure class="shot">
+      <div class="shot__frame">
+        <img src="assets/detector-frame.jpg" width="1280" height="720" loading="lazy" decoding="async"
+             alt="An aerial frame over a gravel and grass verge: eight blue boxes, each around a piece of litter, each labelled with the model's confidence score.">
+      </div>
+      <figcaption>Our own test run &middot; UAVVaste benchmark
+        <span>Not a client flight. This is the detector on one held-out frame of a public aerial-litter
+        dataset (Kraft et al., CC BY 4.0): eight piles flagged, each with the model&rsquo;s confidence.
+        A client run is their corridor, not this one &mdash; and a person still clears every box before it
+        reaches a work order.</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">The 90-second version</p>
+    <h2>Watch the loop, start to finish</h2>
+    <p class="lead mt-4">Silent for now &mdash; the voiceover is being recorded. The detector beat in the
+    middle is our own run on held-out imagery, and every box you see is a detection.</p>
+    <figure class="shot">
+      <div class="shot__frame">
+        <video controls playsinline preload="none" poster="assets/demo-poster.jpg"
+               width="1920" height="1080"
+               aria-label="Ninety-second silent walkthrough: the litter problem in Richmond, what the service does, a detector run on real aerial imagery, the re-flight loop, and how to start.">
+          <source src="assets/demo-720.mp4" type="video/mp4">
+          Your browser cannot play this video.
+        </video>
+      </div>
+      <figcaption>Skybirds &middot; 90 seconds, silent
+        <span>Beats: the problem (0:00), what we do (0:12), the detector on real imagery (0:30), the
+        re-flight loop (1:05), how to start (1:22). The imagery is the public UAVVaste benchmark, not a
+        client corridor. <a href="assets/demo-1080.mp4">Download the 1080p cut</a>.</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap grid-2">
+    <div>
+      <p class="eyebrow">Step 3</p>
+      <h2>Hand over a work order, not a report</h2>
+      <p class="mt-4">Whatever your crew already uses — a spreadsheet, a PDF, an email, a service
+      request queue — the list goes there. One row per pile, sorted worst first, with a photo attached and a
+      link to the exact spot on a map.</p>
+      <p>The point is that nobody has to log in to a new system to get value out of this.</p>
+    </div>
+    <div>
+      <p class="eyebrow">Step 4</p>
+      <h2>Re-fly to close it</h2>
+      <p class="mt-4">Next week the same line is flown again. Each prior item comes back as
+      <strong>cleared</strong>, <strong>still there</strong> or <strong>grown</strong>, with a dated photo.
+      That is the record you take to residents, to a council member, or to your own budget review.</p>
+      <p>It is also the only metric that matters in the pilot: not flights flown, but piles closed and
+      re-opened.</p>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Limits</p>
+    <h2>What this genuinely cannot do yet</h2>
+    <dl class="deflist">
+      <div><dt>Pick anything up</dt><dd>Detection only. River and waterway collection needs a different
+      aircraft class, a payload waiver and a court-tested answer on carrying collected material — none of
+      which exist at this scale today.</dd></div>
+      <div><dt>See through trees or under bridges</dt><dd>Anything hidden by canopy, an overpass or a
+      building from the flight path is simply not observed. Routes are chosen so the camera has a clear
+      line to the ground.</dd></div>
+      <div><dt>Fly in bad weather</dt><dd>Wind, rain and low cloud cancel flights. A route that gets
+      cancelled twice in a month is a route whose schedule needs changing, and that is a conversation, not
+      a refund.</dd></div>
+      <div><dt>Watch a place continuously</dt><dd>This is a weekly sample of a line, not a live camera.
+      For an active dumping hotspot, weekly re-flights show whether it recurred; they do not catch the
+      person doing it.</dd></div>
+    </dl>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Flight record</p>
+    <h2>Every flight is logged, and the log is yours to check.</h2>
+    <p class="lead mt-4">Date, corridor, aircraft, pilot, and duration are recorded for every flight and
+    available on request without a records process. A monthly log goes to the city, and once there is a
+    first client, the log is published here.</p>
+    <p class="mt-5">Records we hold on a public body's behalf are that body's records. If a city contracts
+    for a corridor, the imagery, the work orders and the flight log are subject to Virginia's Freedom of
+    Information Act in the same way the city's own records are, and we answer a records request through the
+    city rather than around it.</p>
+    <p class="mt-5"><strong>Not claimed, because not yet true:</strong> no client has flown a Skybirds
+    corridor. There is no public flight log to show until the first flight happens. The pilot page states
+    exactly what exists and what does not, and it is updated before anything else on this site.</p>
+  </div>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap foot">
+    <div>
+      <div class="brand mb-2"><span class="mark"><svg class="mark__gull" viewBox="3 2.6 56.6 24.6" aria-hidden="true" focusable="false"><path d="M59.4 14.8C57.6 13.2 55.2 12.4 53 12.6C50 10.8 46 11 43 13L40 16C36.2 9.6 29.6 4.4 11.5 2.6C19.8 10.6 24 17 26 22C20 22.4 13 21.6 6.6 20.9C4.4 21 3 22.4 3 24.6C3 26 4.4 26.9 6.2 27C13 27.6 21.5 26.5 27.8 23.8C34.2 22 41 19.8 45.2 17.3C47.6 16.1 50.4 15.6 52.4 16.7Z" fill="currentColor"/></svg></span>Skybirds</div>
+      <div>Street litter and illegal-dumping detection.<br>Richmond, Virginia.</div>
+      <div class="mt-3"><a href="mailto:hello@skybirds.tech">hello@skybirds.tech</a> &middot;
+      <a href="tel:+18040000000">(804)&nbsp;000&#8209;0000</a> &middot; reply within one business day</div>
+      <div class="tiny mt-3">Skybirds is Chris Luersen, a Virginia sole proprietorship. No sales team, no resellers.</div>
+    </div>
+    <nav aria-label="Footer">
+      <a href="how-it-works.html">How it works</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="pricing.html#how-to-buy">How to buy</a>
+      <a href="pilot.html">Pilot results</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy &amp; data</a>
+      <a href="privacy.html#accessibility">Accessibility</a>
+    </nav>
+    <div class="tiny maxw-20">
+      Flights under FAA Part 107. No facial recognition, no license plates, nothing outside the public
+      right-of-way leaves the processing step unredacted. No analytics and no trackers on this site.
+      <div class="mt-3">&copy; 2026 Skybirds &middot; Richmond, VA</div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

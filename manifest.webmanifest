@@ -1,0 +1,24 @@
+{
+  "name": "Skybirds — street litter and dumping detection",
+  "short_name": "Skybirds",
+  "description": "Weekly drone detection of street litter and illegal dumping for city public works, delivered as work orders and re-flown to prove each item is cleared.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/apple-touch-icon.png",
+      "type": "image/png",
+      "sizes": "180x180",
+      "purpose": "any"
+    }
+  ]
+}

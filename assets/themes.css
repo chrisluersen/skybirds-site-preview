@@ -1,0 +1,117 @@
+/* =========================================================================
+   Skybirds — theme layer.
+   Eight design systems from the design library, each reduced to the tokens
+   this site exposes. Swap by setting data-theme on <html>, or ?theme=slug.
+   Source specs: wiki/knowledge/design/styles/<slug>.md
+   ========================================================================= */
+
+/* 1 — carbon (default): IBM Carbon, White theme. Per Chris's spec: page #ffffff,
+   Gray 10 #f4f4f4 surfaces, Gray 100 #161616 text, Blue 60 #0f62fe interactive. */
+html[data-theme="carbon"]{
+  --cds-background:#ffffff; --cds-layer-01:#f4f4f4; --cds-layer-02:#f4f4f4;
+  --cds-border-subtle:#e0e0e0; --cds-border-strong:#8d8d8d;
+  --cds-text-primary:#161616; --cds-text-secondary:#525252; --cds-text-helper:#6f6f6f;
+  --cds-interactive:#0f62fe; --cds-accent-on-dark:#0f62fe;
+  --cds-field-01:#f4f4f4; --field-border:#8d8d8d;
+  --nav-bg:rgba(255,255,255,.94); --layer-pick:#e8e8e8;
+  --radius:0; --radius-btn:0; --shadow:none; --btn-text:#fff;
+  --track-h1:-.05em; --track-h2:-.035em; --cds-focus:#0f62fe;
+}
+
+
+/* 2 — carbon-dark: IBM Carbon, Grey 100 canvas. Same machinery, Blue 60 lifted to
+   Blue 40 for text contrast. */
+html[data-theme="carbon-dark"]{
+  --cds-background:#12161a; --cds-layer-01:#1e2124; --cds-layer-02:#191d20;
+  --cds-border-subtle:rgba(255,255,255,.14); --cds-border-strong:rgba(255,255,255,.34);
+  --cds-text-primary:#fff; --cds-text-secondary:#b9b9b9; --cds-text-helper:#a8a8a8;
+  --cds-interactive:#0f62fe; --cds-accent-on-dark:#78a9ff;
+  --cds-field-01:#1e2124; --field-border:rgba(255,255,255,.34);
+  --nav-bg:rgba(18,22,26,.92); --layer-pick:#262b30;
+  --radius:0; --radius-btn:0; --shadow:none; --btn-text:#fff;
+  --track-h1:-.05em; --track-h2:-.035em;
+}
+
+
+/* 3 — palantir: near-black ink, institutional green, hairline everything. */
+html[data-theme="palantir"]{
+  --cds-background:#1e2124; --cds-layer-01:#24272b; --cds-layer-02:#191c1f;
+  --cds-border-subtle:rgba(255,255,255,.12); --cds-border-strong:rgba(255,255,255,.30);
+  --cds-text-primary:#fff; --cds-text-secondary:#b9b9b9; --cds-text-helper:#9d9d9d;
+  --cds-interactive:#2b5945; --cds-accent-on-dark:#86c3a2;
+  --cds-field-01:#1e2124; --field-border:rgba(255,255,255,.30);
+  --nav-bg:rgba(30,33,36,.94); --layer-pick:#282c30;
+  --btn-text:#fff;
+  --radius:0; --radius-btn:0; --shadow:none;
+  --track-h1:-.05em; --track-h2:-.035em;
+  --cds-focus:#86c3a2;
+}
+
+/* 4 — linear: #08090a, indigo #5e6ad2, 8px radius, -1.5px display tracking. */
+html[data-theme="linear"]{
+  --cds-background:#08090a; --cds-layer-01:#0f1011; --cds-layer-02:#010102;
+  --cds-border-subtle:rgba(255,255,255,.08); --cds-border-strong:rgba(255,255,255,.22);
+  --cds-text-primary:#f7f8f8; --cds-text-secondary:#b4bcd0; --cds-text-helper:#8a8f98;
+  --cds-interactive:#4c56c0; --cds-accent-on-dark:#7d86ea; --btn-text:#fff;
+  --cds-field-01:#0f1011; --field-border:rgba(255,255,255,.16);
+  --nav-bg:rgba(8,9,10,.92); --layer-pick:#191a1b;
+  --radius:8px; --radius-btn:8px;
+  --shadow:0 1px 0 rgba(255,255,255,.04), 0 8px 24px -12px rgba(0,0,0,.8);
+  --track-h1:-.052em; --track-h2:-.036em;
+  --cds-focus:#7170ff;
+}
+
+/* 5 — vercel: white, near-black #171717, extreme negative tracking, 6px. */
+html[data-theme="vercel"]{
+  --cds-background:#ffffff; --cds-layer-01:#fafafa; --cds-layer-02:#fafafa;
+  --cds-border-subtle:#eaeaea; --cds-border-strong:#d4d4d4;
+  --cds-text-primary:#171717; --cds-text-secondary:#5c5c5c; --cds-text-helper:#6b6b6b;
+  --cds-interactive:#171717; --cds-accent-on-dark:#0059c0; --btn-text:#fff;
+  --cds-field-01:#ffffff; --field-border:#d4d4d4;
+  --nav-bg:rgba(255,255,255,.9); --layer-pick:#f2f2f2;
+  --radius:6px; --radius-btn:6px; --shadow:none;
+  --track-h1:-.07em; --track-h2:-.045em;
+  --cds-focus:#0a72ef;
+}
+
+/* 6 — stripe: white canvas, navy headings #061b31, purple #533afd, 8px, layered shadow. */
+html[data-theme="stripe"]{
+  --cds-background:#ffffff; --cds-layer-01:#f6f9fc; --cds-layer-02:#f6f9fc;
+  --cds-border-subtle:#e3e8ee; --cds-border-strong:#cbd5e1;
+  --cds-text-primary:#061b31; --cds-text-secondary:#425466; --cds-text-helper:#64748d;
+  --cds-interactive:#533afd; --cds-accent-on-dark:#533afd;
+  --cds-field-01:#ffffff; --field-border:#cbd5e1;
+  --nav-bg:rgba(255,255,255,.92); --layer-pick:#eef2f7;
+  --btn-text:#fff;
+  --radius:8px; --radius-btn:6px;
+  --shadow:0 2px 5px -1px rgba(50,50,93,.12), 0 1px 3px -1px rgba(0,0,0,.08);
+  --track-h1:-.028em; --track-h2:-.02em;
+  --cds-focus:#533afd;
+}
+
+/* 7 — nvidia: pure black, electric green #76b900, 1–2px corners, no tracking. */
+html[data-theme="nvidia"]{
+  --cds-background:#000000; --cds-layer-01:#0a0a0a; --cds-layer-02:#000000;
+  --cds-border-subtle:rgba(255,255,255,.16); --cds-border-strong:rgba(255,255,255,.34);
+  --cds-text-primary:#ffffff; --cds-text-secondary:#b8b8b8; --cds-text-helper:#999999;
+  --cds-interactive:#76b900; --cds-accent-on-dark:#bff230; --btn-text:#000000;
+  --cds-field-01:#0a0a0a; --field-border:rgba(255,255,255,.34);
+  --nav-bg:rgba(0,0,0,.92); --layer-pick:#121212;
+  --radius:2px; --radius-btn:1px; --shadow:none;
+  --track-h1:0; --track-h2:0;
+  --cds-focus:#76b900;
+}
+
+/* 8 — apple: alternating black and #f5f5f7, SF-like system stack, pill buttons. */
+html[data-theme="apple"]{
+  --cds-background:#f5f5f7; --cds-layer-01:#ffffff; --cds-layer-02:#f5f5f7;
+  --cds-border-subtle:#d2d2d7; --cds-border-strong:#b6b6bd;
+  --cds-text-primary:#1d1d1f; --cds-text-secondary:#5f5f66; --cds-text-helper:#6b6b73;
+  --cds-interactive:#0066cc; --cds-accent-on-dark:#0066cc; --btn-text:#fff;
+  --cds-field-01:#ffffff; --field-border:#d2d2d7;
+  --nav-bg:rgba(245,245,247,.86); --layer-pick:#ffffff;
+  --radius:18px; --radius-btn:980px; --shadow:0 4px 20px rgba(0,0,0,.06);
+  --track-h1:-.022em; --track-h2:-.018em;
+  --cds-focus:#0071e3;
+}
+html[data-theme="apple"] .btn::after{content:""}

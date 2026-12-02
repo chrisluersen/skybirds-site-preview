@@ -1,0 +1,445 @@
+/* =========================================================================
+   Skybirds — institutional dark surface.
+   Structure: IBM Carbon (0 radius, 8px grid, Carbon type roles, focus ring).
+   Surface + type language: Palantir (near-black canvas, 34px display at
+   weight 400 with -5% tracking, 10px uppercase micro-labels, hairline cards,
+   no shadows, no gradients, wide 12-column container).
+   Accent: Blue 60 #0f62fe, lifted to Blue 40 #78a9ff on dark for contrast.
+   Reference specs: wiki/knowledge/design/styles/palantir.md + ibm.md
+   ========================================================================= */
+
+@font-face{font-family:"Skybirds Sans";src:url("fonts/IBMPlexSans-Light.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Skybirds Sans";src:url("fonts/IBMPlexSans-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Skybirds Sans";src:url("fonts/IBMPlexSans-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+
+:root{
+  /* surfaces — Palantir near-black ink #1e2124 family, pushed one step deeper */
+  --cds-background:#12161a;
+  --cds-layer-01:#1e2124;
+  --cds-layer-02:#191d20;
+  --cds-field-01:#1e2124;
+
+  /* hairlines inherit text colour in Palantir; these are the flat equivalents */
+  --cds-border-subtle:rgba(255,255,255,.14);
+  --cds-border-strong:rgba(255,255,255,.34);
+
+  --cds-text-primary:#ffffff;
+  --cds-text-secondary:#b9b9b9;
+  --cds-text-helper:#a8a8a8;
+
+  --cds-interactive:#0f62fe;
+  --cds-accent-on-dark:#78a9ff;   /* Blue 40 — readable on #12161a */
+  --cds-highlight:#d0e2ff;
+  --cds-focus:#78a9ff;
+
+  /* 8px grid */
+  --sp-02:4px; --sp-03:8px; --sp-04:12px; --sp-05:16px;
+  --sp-06:24px; --sp-07:32px; --sp-08:40px; --sp-09:48px; --sp-10:64px;
+  --sp-11:80px; --sp-12:96px;
+
+  --font-sans:"Skybirds Sans","Helvetica Neue",Arial,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --max:1360px;
+  --gut:32px;
+
+  /* themeable structure */
+  --radius:0;
+  --radius-btn:0;
+  --track-h1:-.05em;
+  --track-h2:-.035em;
+  --shadow:none;
+  --layer-pick:#262b30;
+  --field-border:rgba(255,255,255,.34);
+  --nav-bg:rgba(18,22,26,.92);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--cds-background)}
+body{
+  margin:0;background:var(--cds-background);color:var(--cds-text-primary);
+  font-family:var(--font-sans);font-size:1rem;line-height:1.5;font-weight:400;
+  -webkit-font-smoothing:antialiased
+}
+img,video{max-width:100%;display:block}
+a{color:var(--cds-accent-on-dark);text-decoration:none}
+a:hover{color:#a6c8ff;text-decoration:underline;text-underline-offset:3px}
+::selection{background:var(--cds-highlight);color:#161616}
+:focus-visible{outline:2px solid var(--cds-focus);outline-offset:2px}
+
+/* ---- type: Palantir display law (not bold, negative tracking) ---- */
+h1,h2,h3,h4{margin:0;font-weight:400;color:var(--cds-text-primary)}
+h1{font-size:clamp(2rem,1.2rem + 1.6vw,2.75rem);line-height:1.06;letter-spacing:var(--track-h1)}
+h2{font-size:clamp(1.625rem,1.25rem + .85vw,2.125rem);line-height:1.12;letter-spacing:var(--track-h2)}
+h3{font-size:1.125rem;line-height:1.3;letter-spacing:-.015em;font-weight:400}
+h4{font-size:.95rem;line-height:1.35;font-weight:600}
+p{margin:0 0 var(--sp-06);max-width:38rem;line-height:1.6;color:var(--cds-text-secondary)}
+.lead{font-size:clamp(1.0625rem,1rem + .3vw,1.1875rem);line-height:1.55;color:var(--cds-text-secondary);max-width:42rem}
+.small{font-size:.875rem;line-height:1.45;color:var(--cds-text-secondary)}
+.tiny{font-size:.75rem;line-height:1.4;color:var(--cds-text-helper)}
+
+/* micro-label: 10px uppercase, positive tracking — the counter-move */
+.eyebrow,.tag{
+  font-size:.625rem;line-height:1.6;letter-spacing:.5px;text-transform:uppercase;
+  font-weight:400;color:var(--cds-text-secondary);margin:0 0 var(--sp-05);display:block
+}
+.eyebrow::before{content:"/ ";color:var(--cds-accent-on-dark)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+@media (max-width:900px){.wrap{padding:0 var(--sp-05)}:root{--gut:16px}}
+
+/* ---- header: flat bar + hairline, no blur ---- */
+header.site{
+  position:sticky;top:0;z-index:100;background:var(--nav-bg);
+  border-bottom:1px solid var(--cds-border-subtle);
+  transition:transform .45s var(--fx-curve,cubic-bezier(.22,.61,.2,1)),border-color .3s linear,background-color .3s linear;
+  will-change:transform
+}
+.nav{display:flex;align-items:center;gap:var(--sp-08);height:68px}
+.brand{display:flex;align-items:center;gap:var(--sp-04);font-size:.95rem;font-weight:600;letter-spacing:-.02em;color:var(--cds-text-primary);text-decoration:none}
+.brand:hover{color:var(--cds-text-primary);text-decoration:none}
+.mark{width:25px;height:11px;flex:0 0 auto;display:block;color:var(--cds-accent-on-dark)}
+.mark__gull{width:100%;height:100%;display:block}
+.portrait__frame .mark::before,.portrait__frame .mark::after{content:"";position:absolute;left:7px;right:7px;height:2px;background:var(--cds-accent-on-dark)}
+
+.nav nav{margin-left:auto;display:flex;align-items:center;gap:var(--sp-08)}
+.nav nav a{font-size:.8125rem;color:var(--cds-text-secondary);text-decoration:none;padding:var(--sp-02) 0;border-bottom:1px solid transparent;transition:color .2s linear,border-color .3s linear}
+.nav nav a:hover{color:var(--cds-text-primary);text-decoration:none;border-bottom-color:var(--cds-border-strong)}
+.nav nav a[aria-current="page"]{color:var(--cds-text-primary);border-bottom-color:var(--cds-accent-on-dark)}
+/* .nav nav a (0,1,2) outranks .btn (0,1,0), so the header CTA was inheriting
+   the grey secondary-link colour on a blue fill — 1.6:1. Restate the fill's
+   label colour at higher specificity. */
+.nav nav a.btn{color:var(--btn-text,#fff);border-bottom:0}
+.nav nav a.btn:hover{color:var(--btn-text,#fff)}
+
+/* ---- buttons: flat, hard corner, generous asymmetric padding ---- */
+.btn{
+  display:inline-flex;align-items:center;gap:var(--sp-05);border-radius:var(--radius-btn);border:1px solid transparent;
+  padding:15px 21px;background:var(--cds-interactive);color:var(--btn-text,#fff);font:inherit;font-size:.875rem;
+  line-height:1;letter-spacing:0;text-decoration:none;cursor:pointer;
+  transition:background-color 70ms linear,border-color 70ms linear,color 70ms linear
+}
+.btn:hover{background:var(--cds-interactive);filter:brightness(1.14);color:var(--btn-text,#fff);text-decoration:none}
+.btn:active{filter:brightness(.93)}
+.btn:focus-visible{outline:2px solid var(--cds-focus);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--cds-text-primary);border-color:var(--cds-border-strong)}
+.btn.ghost:hover{background:var(--cds-text-primary);color:var(--cds-background);border-color:var(--cds-text-primary)}
+.btn.accent{background:var(--cds-interactive)}
+.btn.sm{padding:10px 14px;font-size:.75rem}
+.btn::after{content:"\2192";font-size:.875rem;opacity:.85;transition:transform .35s var(--fx-curve,cubic-bezier(.22,.61,.2,1))}
+.btn.ghost::after{opacity:.65}
+
+/* ---- sections / rhythm: Carbon layout scale, 96px default ---- */
+section{padding:var(--sp-11) 0}
+section[id]{scroll-margin-top:84px}
+section.tight{padding:var(--sp-09) 0}
+/* background zoning — Carbon separates with surface colour, not with rules */
+section.band{background:var(--cds-layer-01)}
+/* Adjacent sections share one rhythm step. Two stacked paddings read as a void:
+   the eye sees one gap, and at 96+96 it was ~190px of nothing between blocks.
+   Banded sections keep their own padding so the tint still breathes. */
+main > section + section:not(.band){padding-top:0}
+/* …but the hero is a media block with no padding of its own, so the first
+   section after it must supply the gap or the band sits flush beneath it. */
+main > section.hero + section{padding-top:var(--sp-11)}
+section.band .card{background:var(--cds-background);border:0}
+
+/* ---- hero ---- */
+.hero{position:relative;overflow:hidden;background:var(--cds-background);isolation:isolate}
+.hero--media{background:#12161a;min-height:min(82vh,660px);display:flex;align-items:flex-end;padding:0;border-bottom:1px solid var(--cds-border-subtle);--hero-shift:0px}
+.hero__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:brightness(1.06) saturate(.95);transform:scale(1.04)}
+.hero__scrim{
+  position:absolute;inset:0;z-index:-1;transform:translateY(var(--hero-shift));
+  background:
+    linear-gradient(90deg,rgba(6,10,14,.90) 0%,rgba(6,10,14,.52) 46%,rgba(6,10,14,.10) 100%),
+    linear-gradient(180deg,rgba(6,10,14,.08) 0%,rgba(6,10,14,.22) 42%,rgba(6,10,14,.90) 100%)
+}
+.hero--media .hero__content{padding:var(--sp-10) 0 var(--sp-07);color:#fff;width:100%}
+.hero--media h1{color:#fff;max-width:20ch}
+.hero--media .lead{color:#d6d6d6;max-width:32rem}
+.hero--media .eyebrow{color:#c6c6c6}
+.hero--media .eyebrow::before{color:var(--cds-accent-on-dark)}
+.hero--media .tiny{color:#a8a8a8}
+.hero--media .actions{display:flex;gap:var(--sp-03);flex-wrap:wrap;margin-top:var(--sp-07)}
+.hero--media .btn.ghost{color:#fff;border-color:rgba(255,255,255,.55);background:transparent}
+.hero--media .btn.ghost:hover{background:#fff;color:var(--cds-background)}
+.hero-legend{
+  display:flex;gap:var(--sp-08);flex-wrap:wrap;align-items:center;
+  border-top:1px solid rgba(255,255,255,.24);margin-top:var(--sp-10);padding-top:var(--sp-05);
+  font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.04em;text-transform:uppercase;color:#a8a8a8
+}
+.hero-legend b{color:#fff;font-weight:400}
+.hero-credit{position:absolute;right:var(--gut);bottom:var(--sp-04);z-index:1;font-size:.625rem;line-height:1.4;color:rgba(255,255,255,.9);text-align:right;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.hero-credit a{color:rgba(255,255,255,.86)}
+@media (prefers-reduced-motion:reduce){.hero__video{display:none}}
+
+/* ---- hairline tiles: transparent fill + rules, no shadow ---- */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-08);margin-top:var(--sp-07);align-items:start;border-top:1px solid var(--cds-border-subtle);padding-top:var(--sp-06)}
+.fact{padding:0}
+.fact b{display:block;font-family:var(--font-mono);font-size:1.5rem;line-height:1.2;font-weight:400;letter-spacing:-.02em;color:var(--cds-text-primary)}
+.fact span{display:block;margin-top:var(--sp-03);font-size:.8125rem;line-height:1.5;color:var(--cds-text-helper);max-width:16rem}
+
+.loop{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-09);margin-top:var(--sp-08)}
+.step{padding:0}
+.step .n{display:block;font-family:var(--font-mono);font-size:.625rem;letter-spacing:.14em;color:var(--cds-accent-on-dark);margin-bottom:var(--sp-05)}
+.step h3{margin-bottom:var(--sp-03)}
+.step p{margin:0;font-size:.9375rem;line-height:1.6;color:var(--cds-text-secondary);max-width:30rem}
+
+.grid-2{display:grid;grid-template-columns:5fr 7fr;gap:var(--sp-12);align-items:start}
+.grid-2>*{min-width:0}
+.card{background:var(--cds-layer-01);padding:var(--sp-06) var(--sp-07);border:0;border-radius:var(--radius);box-shadow:var(--shadow);transition:transform .45s var(--fx-curve,cubic-bezier(.22,.61,.2,1))}
+.card--note{background:transparent;border-left:2px solid var(--cds-interactive);padding:0 0 0 var(--sp-06)}
+.card h3{margin-bottom:var(--sp-03)}
+.card p:last-child{margin-bottom:0}
+.card p{color:var(--cds-text-secondary)}
+
+/* ---- pricing: hairline columns, mono figures ---- */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-06);margin-top:var(--sp-08);align-items:stretch}
+.tier{padding:var(--sp-07);background:var(--cds-layer-01);display:flex;flex-direction:column;gap:var(--sp-05);transition:transform .45s var(--fx-curve,cubic-bezier(.22,.61,.2,1)),box-shadow .45s var(--fx-curve,cubic-bezier(.22,.61,.2,1))}
+.tier .btn{margin-top:auto;align-self:stretch;justify-content:space-between}
+.tier.pick{background:var(--cds-background);box-shadow:inset 0 2px 0 var(--cds-interactive)}
+.tier .price{font-size:1.875rem;line-height:1.1;font-weight:400;letter-spacing:-.04em;color:var(--cds-text-primary)}
+.tier .price small{font-size:.75rem;letter-spacing:0;color:#c6c6c6;font-family:var(--font-sans)}
+.tier.pick .tag{color:var(--cds-accent-on-dark)}
+.tier ul{margin:0;padding:0;list-style:none;display:grid;gap:var(--sp-03)}
+.tier li{position:relative;padding-left:var(--sp-05);font-size:.875rem;line-height:1.45;color:var(--cds-text-secondary)}
+.tier li::before{content:"\2014";position:absolute;left:0;color:var(--cds-text-helper)}
+
+/* ---- definition rows ---- */
+.deflist{margin:var(--sp-07) 0 0;border-top:1px solid var(--cds-border-subtle)}
+.deflist div{display:grid;grid-template-columns:15rem 1fr;gap:var(--sp-07);padding:var(--sp-06) 0;border-bottom:1px solid var(--cds-border-subtle)}
+.deflist dt{font-size:.625rem;letter-spacing:.5px;text-transform:uppercase;font-weight:400;color:var(--cds-text-primary)}
+.deflist dd{margin:0;font-size:.9375rem;line-height:1.6;color:var(--cds-text-secondary);max-width:46rem}
+
+/* ---- callout: left rule only, no fill ---- */
+.note{border-left:2px solid var(--cds-accent-on-dark);padding:var(--sp-02) 0 var(--sp-02) var(--sp-06);margin:var(--sp-07) 0;background:transparent}
+.note strong{display:block;margin-bottom:var(--sp-02);font-size:.8125rem;color:var(--cds-text-primary)}
+.note p:last-child{margin-bottom:0}
+.placeholder{border:1px solid var(--cds-border-subtle);background:transparent;padding:var(--sp-08);text-align:center;color:var(--cds-text-helper);font-size:.8125rem;line-height:1.5;border-radius:var(--radius)}
+
+/* ---- footer ---- */
+footer.site{background:var(--cds-layer-02);border-top:1px solid var(--cds-border-subtle);padding:var(--sp-09) 0;font-size:.8125rem;line-height:1.5;color:var(--cds-text-helper)}
+.foot{display:flex;gap:var(--sp-09);flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
+.foot nav{display:flex;gap:var(--sp-05) var(--sp-07);flex-wrap:wrap;max-width:34rem}
+.foot a{color:var(--cds-text-secondary)}
+
+/* ---- forms ---- */
+form.contact{display:grid;gap:var(--sp-05);max-width:30rem;width:100%}
+label{display:block;font-size:.625rem;letter-spacing:.5px;text-transform:uppercase;color:var(--cds-text-helper);margin-bottom:var(--sp-02)}
+input,textarea,select{
+  width:100%;max-width:100%;min-height:40px;padding:0 var(--sp-04);border:1px solid var(--field-border);border-radius:var(--radius);
+  background:var(--cds-field-01);font:inherit;font-size:.875rem;color:var(--cds-text-primary)
+}
+textarea{padding:var(--sp-03) var(--sp-04);resize:vertical}
+input::placeholder,textarea::placeholder{color:var(--cds-text-secondary);opacity:1}
+input:focus,textarea:focus{outline:none;border-color:var(--cds-accent-on-dark);box-shadow:inset 0 -1px 0 var(--cds-accent-on-dark)}
+
+/* ---- responsive ---- */
+@media (max-width:1056px){
+  .grid-2,.loop,.tiers,.facts{grid-template-columns:minmax(0,1fr)}
+  .grid-2>*,.loop>*,.tiers>*,.facts>*{min-width:0}
+  .fact,.step,.tier{border-right:0}
+  .fact{padding-right:0}
+  .deflist div{grid-template-columns:1fr;gap:var(--sp-02)}
+}
+@media (max-width:672px){
+  /* .wrap.nav is ONE element: a bare `padding:12px 0` here silently kills the 16px
+     gutter the wrap supplies, so the nav row sat flush against the screen edge. */
+  .nav{height:auto;flex-wrap:wrap;padding:var(--sp-04) var(--sp-05);gap:var(--sp-03) var(--sp-05)}
+  /* the hero column shrink-wrapped (244px), which then shrink-wrapped the CTA row.
+     The section is a ROW flex box, so the child needs a 100% flex basis, not width. */
+  .hero--media .hero__content{flex:1 1 100%;min-width:0;align-self:stretch}
+  .nav nav{margin-left:0;width:100%;gap:var(--sp-02) var(--sp-03);flex-wrap:wrap;justify-content:flex-start}
+  /* nav links: 13px, 44px tall, padding sideways (a negative margin pushed the first
+     item past the left edge at 360px) */
+  .nav nav a{font-size:.8125rem;letter-spacing:0;min-height:44px;padding:0 10px;
+    display:inline-flex;align-items:center;white-space:nowrap}
+  /* thumb targets: the wordmark link was 23px tall — a miss on a phone */
+  .brand{min-height:44px}
+  /* footer links and fields get the same 44px floor */
+  .foot a{display:inline-flex;align-items:center;min-height:44px}
+  .btn,.btn.sm{min-height:44px}
+  input,textarea,select{min-height:44px}
+  .hero-legend b{font-size:.75rem}
+  /* hero CTAs: a 44px box that wrapped "Book a 15-minute call" onto two lines with a
+     hyphen is a broken button — keep each label on one line and space the pair. */
+  .hero--media .actions{display:flex;flex-wrap:wrap;gap:var(--sp-04)}
+  .hero--media .actions .btn{white-space:nowrap}
+  /* contact points are the most-tapped links on the page — give them a thumb box */
+  .trust a,footer.site a[href^="tel:"],footer.site a[href^="mailto:"]{
+    display:inline-flex;align-items:center;min-height:44px}
+  /* micro-labels: 10px reads as decoration on a phone, not as a label.
+     12px keeps the counter-move (uppercase, positive tracking) and stays legible. */
+  .eyebrow,.tag,.deflist dt,label,.step .n,
+  .portrait figcaption,.shot figcaption,.hero-credit{font-size:.75rem}
+  .deflist dt,label{letter-spacing:.3px}
+  .tiny{font-size:.8125rem}
+  /* the hero carries the same CTA a few pixels below — one per screen is enough */
+  .nav nav .btn{display:none}
+  p,.lead{max-width:100%}
+  section{padding:var(--sp-09) 0}
+  section.tight{padding:var(--sp-08) 0}
+  .hero--media{min-height:560px}
+  .hero-credit{position:static;text-align:left;margin-top:var(--sp-04)}
+}
+@media (min-width:1600px){section{padding:var(--sp-12) 0}section.tight{padding:var(--sp-11) 0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+
+/* ---- utilities: the only place spacing one-offs may live ---- */
+.mt-3{margin-top:var(--sp-03)} .mt-4{margin-top:var(--sp-04)}
+.mt-5{margin-top:var(--sp-05)} .mt-6{margin-top:var(--sp-06)} .mt-7{margin-top:var(--sp-07)} .mb-2{margin-bottom:var(--sp-02)}
+.maxw-20{max-width:20rem} .center{text-align:center;margin-left:auto;margin-right:auto}
+.self-start{align-self:start}
+.list-tight{margin:var(--sp-03) 0 0;padding-left:1.1rem;color:var(--cds-text-secondary);font-size:.9375rem;line-height:1.7}
+.list-tight li+li{margin-top:var(--sp-03)}
+/* skip link — keyboard users land on content, not the logo */
+.skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--cds-interactive);color:#fff;padding:12px 16px;font-size:.8125rem;border-radius:var(--radius-btn)}
+.skip:focus{left:var(--gut);top:8px}
+
+.strip-first{border-top:0}
+.specs-row{grid-template-columns:1fr;gap:4px;padding:10px 0}
+
+/* ---- portrait frame: a designed placeholder, not an empty box ---- */
+.portrait{margin:0;max-width:19rem}
+.portrait__frame{
+  aspect-ratio:4/5;border:1px solid var(--cds-border-strong);display:grid;place-items:center;
+  background:var(--cds-layer-01);border-radius:var(--radius);overflow:hidden
+}
+.portrait__frame img{width:100%;height:100%;object-fit:cover;object-position:center 10%;display:block}
+.portrait__frame .mark{width:34px;height:34px;position:relative;border:1px solid var(--cds-accent-on-dark);opacity:.9}
+.portrait__frame .mark::before{top:12px}.portrait__frame .mark::after{top:20px}
+.portrait figcaption{
+  margin-top:var(--sp-04);display:grid;gap:var(--sp-02);
+  font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.04em;text-transform:uppercase;color:var(--cds-text-helper)
+}
+.portrait figcaption span{font-family:var(--font-sans);font-size:.75rem;letter-spacing:0;text-transform:none;color:var(--cds-text-secondary)}
+
+/* ---- detector frame: a real run, captioned like evidence ---- */
+.shot{margin:var(--sp-08) 0 0;max-width:56rem}
+.shot__frame{
+  aspect-ratio:16/9;border:1px solid var(--cds-border-strong);overflow:hidden;
+  background:var(--cds-layer-01)
+}
+.shot__frame img{width:100%;height:100%;object-fit:cover;display:block}
+.shot__frame video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.shot figcaption{
+  margin-top:var(--sp-04);display:grid;gap:var(--sp-02);
+  font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--cds-text-helper)
+}
+.shot figcaption span{
+  font-family:var(--font-sans);font-size:.75rem;letter-spacing:0;text-transform:none;
+  color:var(--cds-text-secondary);max-width:52ch
+}
+
+
+/* ---- motion layer -------------------------------------------------------
+   All of it gated on .motion (set by assets/motion.js) and on the visitor
+   not asking for reduced motion. With JS off, with the script failed, or
+   with reduced motion on, none of these hidden states exist. */
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .motion .fx{
+    opacity:0;transform:translate3d(0,18px,0);
+    transition:opacity .7s var(--fx-curve,cubic-bezier(.22,.61,.2,1)),
+               transform .85s var(--fx-curve,cubic-bezier(.22,.61,.2,1));
+    transition-delay:calc(var(--i,0) * 70ms)
+  }
+  .motion .fx.in{opacity:1;transform:none}
+  .motion .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.14em;margin-bottom:-.14em}
+  .motion .w__i{display:inline-block;transform:translate3d(0,108%,0);transition:transform .95s var(--fx-curve,cubic-bezier(.22,.61,.2,1))}
+  .motion .is-shown .w__i{transform:none}
+}
+/* sticky header: settles on scroll, steps out of the way going down.
+   (Its transition lives in the header rule above so this block adds no
+   duplicate selectors — stylelint's no-duplicate-selectors is a gate.) */
+header.site.is-stuck{box-shadow:0 1px 0 rgba(0,0,0,.04)}
+header.site.is-hidden{transform:translateY(-102%)}
+.scrollbar-progress{position:fixed;inset:0 auto auto 0;height:2px;width:100%;background:var(--cds-interactive);transform:scaleX(0);transform-origin:0 50%;z-index:200;pointer-events:none}
+/* hover: a lift is the Carbon-safe move — no glow, no gradient */
+.tier:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(22,22,22,.08)}
+.tier.pick:hover{box-shadow:inset 0 2px 0 var(--cds-interactive),0 14px 34px rgba(22,22,22,.10)}
+.btn:hover::after{transform:translateX(4px)}
+
+/* print: capability statement and any page saved as PDF */
+@media print{
+  .site,.skip,.no-print,footer.site nav,footer.site .tiny{display:none!important}
+  html[data-theme]{--cds-background:#fff;--cds-layer-01:#fff;--cds-text-primary:#000;--cds-text-secondary:#222}
+  body{background:#fff;color:#000}
+  section{padding:12px 0}
+  a{color:#000;text-decoration:none}
+  a[href^="mailto:"]::after{content:" (" attr(href) ")";font-size:.9em}
+  .deflist dt{font-size:10px}
+  .cap h1{font-size:28px}
+}
+
+/* ---- pointer choreography ----------------------------------------------
+   assets/cursor.js returns immediately on touch, on a coarse pointer and
+   under reduced motion, so none of this is a hidden state anyone has to
+   maintain: the page is complete without a cursor. */
+.cursor{position:fixed;top:0;left:0;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:300;opacity:0;will-change:transform}
+.cursor--ring{width:26px;height:26px;margin:-13px 0 0 -13px;background:transparent;border:1px solid #fff;transition:width .2s ease,height .2s ease,margin .2s ease}
+.cursor--ring.is-down{width:16px;height:16px;margin:-8px 0 0 -8px}
+.has-cursor,.has-cursor a,.has-cursor button{cursor:none}
+.has-cursor input,.has-cursor textarea,.has-cursor select{cursor:auto}
+.is-magnet{transition:transform .22s var(--fx-curve,cubic-bezier(.22,.61,.2,1))}
+.is-tilt{position:relative;z-index:1}
+@media print{.cursor{display:none}}
+
+/* ---- hero shader -------------------------------------------------------
+   The canvas sits over the video, same z-index, later in the DOM. The video
+   is only faded out once the first shader frame has landed (gl-ready), so a
+   failed context shows the video and never a black box. */
+.hero__gl{position:absolute;inset:0;width:100%;height:100%;z-index:-2;opacity:0;transition:opacity .9s linear;pointer-events:none}
+.hero.gl-ready .hero__gl{opacity:1}
+.hero.gl-ready .hero__video{opacity:0;transition:opacity .9s linear}
+
+/* ---- hero trust strip: the named human, above the fold ---- */
+.trust{display:flex;gap:var(--sp-05);flex-wrap:wrap;align-items:center;margin:var(--sp-05) 0 0;font-size:.75rem;line-height:1.5;color:rgba(255,255,255,.82)}
+.trust b{font-weight:400;color:#fff}
+.trust a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.trust a:hover{color:#fff}
+
+/* ---- pinned loop: scroll position decides which step is awake ----------
+   Desktop only. Below the breakpoint, and under reduced motion, the three
+   steps are an ordinary grid and every one of them is simply visible. */
+.loop-pin{position:relative}
+@media (min-width:1057px) and (prefers-reduced-motion:no-preference){
+  .loop-pin{height:175vh}
+  /* The three steps become a full-viewport panel while pinned. Centring the
+     grid inside the viewport is what stops the pin reading as a blank band:
+     a 300px row stuck near the top of a 1000px screen left ~700px of nothing. */
+  .loop-pin .loop{position:sticky;top:0;min-height:100vh;align-content:center;margin-top:0;padding:var(--sp-09) 0}
+  /* Column rules give the pinned panel structure, so the empty space above and
+     below the row reads as margin around a composed panel, not as dead page. */
+  .loop-pin .step + .step{border-left:1px solid var(--cds-border-subtle);padding-left:var(--sp-09)}
+  /* State is carried by the number and the rule, never by fading the paragraph.
+     A dimmed step measured 1.8:1 on the light theme (2.3:1 on the dark ones) for
+     as long as a reader paused mid-pin — an accessibility failure in a state that
+     persists, not a passing animation. Body text keeps its normal contrast. */
+  .motion .loop-pin .step{transition:transform .5s var(--fx-curve,cubic-bezier(.22,.61,.2,1))}
+  .motion .loop-pin .step:not(.awake){transform:translate3d(0,10px,0)}
+  .motion .loop-pin .step .n{color:var(--cds-text-secondary);transition:color .4s var(--fx-curve,cubic-bezier(.22,.61,.2,1))}
+  .motion .loop-pin .step.awake .n{color:var(--cds-accent-on-dark)}
+  .motion .loop-pin .step p{transition:color .4s var(--fx-curve,cubic-bezier(.22,.61,.2,1))}
+  .motion .loop-pin .step.awake p{color:var(--cds-text-primary)}
+  /* A rule carries the cue at a glance, so the state never depends on how dark
+     the paragraph is — that was the contrast trap this replaced. */
+  .loop-pin .step{border-top:1px solid var(--cds-border-subtle);padding-top:var(--sp-05)}
+  .loop-pin .step.awake{border-top-color:var(--cds-accent-on-dark)}
+}
+
+/* ---- form status ---- */
+.form-status{margin:0;font-size:.75rem;line-height:1.4;color:var(--cds-text-helper);min-height:1.2em}
+input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:#da1e28;box-shadow:inset 0 -1px 0 #da1e28}
+
+/* ---- page transitions: native cross-document, no library ----
+   Chromium animates between documents; every other engine ignores the rule
+   and navigates exactly as before. Opacity only, and never under reduced
+   motion. */
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:no-preference){
+  ::view-transition-old(root){animation:vt-out .18s linear both}
+  ::view-transition-new(root){animation:vt-in .22s var(--fx-curve,cubic-bezier(.22,.61,.2,1)) both}
+}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0}}

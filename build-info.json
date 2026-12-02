@@ -1,0 +1,18 @@
+{
+  "site": "skybirds.tech",
+  "commit": "aca2955",
+  "pages": [
+    "404.html",
+    "about.html",
+    "how-it-works.html",
+    "index.html",
+    "pilot.html",
+    "pricing.html",
+    "privacy.html"
+  ],
+  "inline_script_hashes": [
+    "'sha256-L2FIe4ifvANhKMxtupAXKwDbKSjUlTNWq6ieuYVcjYA='"
+  ],
+  "files": 32,
+  "bytes": 9838725
+}
